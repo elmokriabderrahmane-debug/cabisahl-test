@@ -23,15 +23,19 @@ jobs:
               cp -rn extracted/cabisahl-dental-app/* .
             fi
           fi
+          ls -la
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Install dependencies
         run: |
+          if [ ! -f package.json ]; then
+            echo "Missing package.json after zip extraction. Upload a full Vite project or check zip contents."
+            exit 1
+          fi
           if [ -f package-lock.json ]; then
             npm ci
           else
